@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>AutoReport</title>
+
+  <!-- Tailwind CSS -->
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { inter: ['Inter','sans-serif'] },
+        colors: {
+          'primary-dark': '#10172A',
+          'primary-light': '#F8FAFC',
+          'accent-blue': '#4F46E5',
+          'text-dark': '#334155',
+          'text-light': '#64748B'
+        },
+        keyframes: {
+          pulseRed: {
+            '0%, 100%': { transform: 'scale(1)', opacity: '1' },
+            '50%': { transform: 'scale(1.3)', opacity: '0.6' }
+          }
+        },
+        animation: {
+          pulseRed: 'pulseRed 1.5s infinite'
+        }
+      }
+    }
+  };
+</script>
+
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="logo.png" type="image/png">
+</head>
+
+<body>
+  <!-- NAVBAR -->
+<nav class="bg-primary-dark shadow-sm sticky top-0 z-50">
+  <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+    <!-- Logo + brand -->
+    <a href="index.html" class="flex items-center gap-3">
+      <div class="bg-white rounded-full p-1 flex items-center justify-center">
+        <img src="logo.png" alt="AutoReport" class="w-10 h-10 md:w-12 md:h-12"/>
+      </div>
+      <span class="text-2xl font-extrabold text-white">AutoReport</span>
+    </a>
+
+    <!-- Desktop menu -->
+    <div class="hidden md:flex items-center gap-6 text-white">
+      <a href="index.html#home" class="hover:text-accent-blue">Home</a>
+      <a href="index.html#how-it-works" class="hover:text-accent-blue">How It Works</a>
+      <a href="index.html#features" class="hover:text-accent-blue">Features</a>
+      <a href="index.html#garage-directory" class="hover:text-accent-blue">Garages</a>
+
+      <!-- Add Garage (mechanic-only) -->
+      <button id="addGarageBtn"
+        class="hidden bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600">
+        + Add Garage
+      </button>
+
+      <!-- Login / Logout -->
+      <button id="loginBtn" class="bg-accent-blue text-white px-5 py-2 rounded-full">Log In</button>
+      <button id="logoutBtn" class="hidden bg-red-500 text-white px-5 py-2 rounded-full">Log Out</button>
+
+      <!-- Notification Bell (Client only) -->
+      <button id="reminderBell" class="hidden relative mr-4">
+        <span class="text-2xl">🔔</span>
+        <span id="reminderBellBadge" class="hidden absolute -top-1 -right-1 bg-red-600 text-white text-xs px-1 rounded-full animate-pulseRed"></span>
+      </button>
+    </div>
+
+    <!-- Mobile menu toggle -->
+    <button id="menuBtn" class="md:hidden text-2xl text-white">☰</button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="md:hidden hidden bg-primary-dark text-white shadow-md">
+    <div class="flex flex-col items-center py-4 gap-3">
+      <a href="index.html#home" class="hover:text-accent-blue">Home</a>
+      <a href="index.html#how-it-works" class="hover:text-accent-blue">How It Works</a>
+      <a href="index.html#features" class="hover:text-accent-blue">Features</a>
+      <a href="index.html#garage-directory" class="hover:text-accent-blue">Garages</a>
+
+      <button id="addGarageBtnMobile" class="hidden bg-green-500 text-white w-2/3 py-2 rounded-full">+ Add Garage</button>
+      <button id="loginBtnMobile" class="bg-accent-blue text-white w-2/3 py-2 rounded-full">Log In</button>
+      <button id="logoutBtnMobile" class="hidden bg-red-500 text-white w-2/3 py-2 rounded-full">Log Out</button>
+    </div>
+  </div>
+</nav>
+
+
+  <!-- Hero Section -->
+<header class="relative text-center py-28 md:py-40 text-white bg-primary-dark">
+  <!-- Background image -->
+  <div class="absolute inset-0">
+    <img src="CarBackground.png"
+         alt="Car background"
+         class="w-full h-full object-cover"/>
+    <!-- Dark overlay -->
+    <div class="absolute inset-0 bg-black bg-opacity-60"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-10 container mx-auto px-4">
+    <h1 class="text-5xl md:text-7xl font-extrabold leading-tight">
+      Your Car's Health,Instantly Reported.
+    </h1>
+    <p class="mt-6 text-lg md:text-2xl text-gray-300 max-w-3xl mx-auto">
+      Seamlessly connect with your mechanic and access reports from any device — anytime.
+    </p>
+    <div class="mt-10 flex justify-center gap-4">
+      <button id="viewSampleBtn" class="bg-accent-blue px-8 py-4 text-lg rounded-full hover:bg-indigo-700 transition">
+        View Sample
+      </button>
+      <a href="#garage-directory" class="border border-white px-8 py-4 text-lg rounded-full hover:bg-white hover:text-accent-blue transition">
+        Find a Garage
+      </a>
+    </div>
+  </div>
+</header>
+
+
+  <!-- How It Works Section -->
+<section id="how-it-works" class="bg-gradient-to-r from-blue-50 to-blue-100 py-20">
+  <div class="container mx-auto px-6 text-center">
+    <h2 class="text-4xl font-bold text-blue-900 mb-12">How It Works</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="p-6 bg-blue-900 text-white rounded-xl shadow-lg">
+        <h3 class="text-xl font-bold mb-3">1. Mechanic Creates Report</h3>
+        <p>Mechanic fills a digital report and uploads photos & notes.</p>
+      </div>
+      <div class="p-6 bg-blue-800 text-white rounded-xl shadow-lg">
+        <h3 class="text-xl font-bold mb-3">2. You Get Notified</h3>
+        <p>Client receives notification when the report is ready.</p>
+      </div>
+      <div class="p-6 bg-blue-700 text-white rounded-xl shadow-lg">
+        <h3 class="text-xl font-bold mb-3">3. Access & Review</h3>
+        <p>View the report anytime — images, recommendations, and history.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Features Section -->
+<section id="features" class="bg-gradient-to-r from-blue-900 to-blue-700 text-white py-20">
+  <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 items-center">
+    
+    <!-- Left Side (30%) with white background for image -->
+    <div class="md:col-span-1 flex justify-center items-center">
+  <div class="bg-gradient-to-r from-blue-600 to-blue-400 p-8 rounded-full shadow-lg">
+    <img src="logo.png" 
+         alt="AutoReport Logo" 
+         class="w-56 md:w-72 bg-white p-1 rounded-full shadow-md">
+  </div>
+</div>
+
+
+    
+    <!-- Right Side (70%) -->
+    <div class="md:col-span-2 pl-10">
+      <h2 class="text-4xl font-bold mb-10">Features</h2>
+      
+      <div class="space-y-6">
+        <div class="p-6 bg-white text-blue-900 rounded-xl shadow-lg">
+          <h3 class="text-xl font-bold mb-3">📊 Detailed Reports</h3>
+          <p class="text-gray-700">Mechanics create digital reports with notes, images, and recommendations.</p>
+        </div>
+        <div class="p-6 bg-white text-blue-900 rounded-xl shadow-lg">
+          <h3 class="text-xl font-bold mb-3">🔔 Instant Notifications</h3>
+          <p class="text-gray-700">Clients are notified the moment their car’s report is ready.</p>
+        </div>
+        <div class="p-6 bg-white text-blue-900 rounded-xl shadow-lg">
+          <h3 class="text-xl font-bold mb-3">📂 Report History</h3>
+          <p class="text-gray-700">Access all past reports, including images, recommendations, and repair history.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+  <!-- GARAGE DIRECTORY -->
+  <section id="garage-directory" class="py-20 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl font-extrabold text-primary-dark text-center mb-6">Garage Directory</h2>
+    
+    <!-- Search + Add -->
+    <div class="flex flex-col md:flex-row items-center justify-center gap-4 mb-10">
+      <input id="garageSearch" type="text" placeholder="Search garages..." 
+        class="w-full md:w-1/2 border rounded-full p-3 focus:ring-2 focus:ring-accent-blue">
+      <button id="addGarageCTA" class="hidden md:inline-block bg-green-500 text-white px-4 py-2 rounded-full">+ Add Garage</button>
+    </div>
+
+    <!-- Garage Cards -->
+    <div id="garageList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Demo Garages -->
+      <div class="bg-white shadow-md rounded-xl p-6 flex flex-col justify-between">
+        <div>
+          <h3 class="text-xl font-bold text-primary-dark">SpeedyFix Garage</h3>
+          <p class="text-text-light mt-2">123 Main Street, KL</p>
+          <p class="text-text-light">📞 +60 123 456 789</p>
+        </div>
+        <a href="./garage.html?garage=SpeedyFix%20Garage"
+   class="mt-4 bg-accent-blue text-white px-4 py-2 rounded-full hover:bg-indigo-700 text-center">
+   View Garage
+</a>
+      </div>
+
+      <div class="bg-white shadow-md rounded-xl p-6 flex flex-col justify-between">
+        <div>
+          <h3 class="text-xl font-bold text-primary-dark">AutoPro Workshop</h3>
+          <p class="text-text-light mt-2">45 Jalan Tun Razak</p>
+          <p class="text-text-light">📞 +60 987 654 321</p>
+        </div>
+        <a href="garage.html?garage=AutoPro%20Workshop"
+   class="mt-4 bg-accent-blue text-white px-4 py-2 rounded-full hover:bg-indigo-700 text-center">
+   View Garage
+</a>
+      </div>
+
+      <div class="bg-white shadow-md rounded-xl p-6 flex flex-col justify-between">
+        <div>
+          <h3 class="text-xl font-bold text-primary-dark">GearHead Auto</h3>
+          <p class="text-text-light mt-2">88 Petaling Street</p>
+          <p class="text-text-light">📞 +60 321 654 987</p>
+        </div>
+        <a href="garage.html?garage=GearHead%20Auto"
+   class="mt-4 bg-accent-blue text-white px-4 py-2 rounded-full hover:bg-indigo-700 text-center">
+   View Garage
+</a>
+
+      </div>
+
+      <div class="bg-white shadow-md rounded-xl p-6 flex flex-col justify-between">
+        <div>
+          <h3 class="text-xl font-bold text-primary-dark">CityCar Repair</h3>
+          <p class="text-text-light mt-2">Lot 22, PJ</p>
+          <p class="text-text-light">📞 +60 112 233 445</p>
+        </div>
+        <a href="garage.html?garage=CityCar%20Repair"
+   class="mt-4 bg-accent-blue text-white px-4 py-2 rounded-full hover:bg-indigo-700 text-center">
+   View Garage
+</a>
+
+      </div>
+
+      <div class="bg-white shadow-md rounded-xl p-6 flex flex-col justify-between">
+        <div>
+          <h3 class="text-xl font-bold text-primary-dark">MegaFix Auto</h3>
+          <p class="text-text-light mt-2">Sunway, Selangor</p>
+          <p class="text-text-light">📞 +60 334 556 778</p>
+        </div>
+        <a href="garage.html?garage=MegaFix%20Auto"
+   class="mt-4 bg-accent-blue text-white px-4 py-2 rounded-full hover:bg-indigo-700 text-center">
+   View Garage
+</a>
+
+      </div>
+
+      <div class="bg-white shadow-md rounded-xl p-6 flex flex-col justify-between">
+        <div>
+          <h3 class="text-xl font-bold text-primary-dark">Precision Motors</h3>
+          <p class="text-text-light mt-2">Ipoh, Perak</p>
+          <p class="text-text-light">📞 +60 445 667 889</p>
+        </div>
+       <a href="garage.html?garage=Precision%20Motors"
+   class="mt-4 bg-accent-blue text-white px-4 py-2 rounded-full hover:bg-indigo-700 text-center">
+   View Garage
+</a>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- UPLOAD REPORT (mechanic-only) -->
+  <section id="upload-report" class="py-20 bg-white hidden">
+    <div class="container mx-auto px-4 max-w-2xl">
+      <h2 class="text-3xl font-extrabold text-primary-dark text-center mb-6">Upload Maintenance Report</h2>
+      <form id="reportForm" class="space-y-4 bg-gray-50 p-6 rounded-2xl shadow-md">
+        <div>
+          <label class="block mb-2">Owner Name</label>
+          <input id="ownerName" class="w-full border rounded p-3" required>
+        </div>
+        <div>
+          <label class="block mb-2">Vehicle Model</label>
+          <input id="vehicleModel" class="w-full border rounded p-3" required>
+        </div>
+        <div>
+          <label class="block mb-2">License Plate</label>
+          <input id="licensePlate" class="w-full border rounded p-3" required>
+        </div>
+        <div>
+          <label class="block mb-2">Mileage</label>
+          <input id="mileage" type="number" class="w-full border rounded p-3" required>
+        </div>
+        <div>
+          <label class="block mb-2">Services Performed</label>
+          <textarea id="servicesPerformed" class="w-full border rounded p-3" required></textarea>
+        </div>
+        <div>
+          <label class="block mb-2">Garage</label>
+          <select id="reportGarageSelect" class="w-full border rounded p-3"></select>
+        </div>
+        <div>
+          <label class="block mb-2">Next Service Date (optional)</label>
+          <input id="nextServiceDate" type="date" class="w-full border rounded p-3">
+        </div>
+        <div class="text-right">
+          <button type="submit" class="bg-accent-blue text-white px-6 py-3 rounded-full">Submit Report</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- REMINDERS (mechanic-only UI) -->
+  <section id="remindersSection" class="py-8 bg-gray-50 hidden">
+    <div class="container mx-auto px-4 max-w-2xl">
+      <h3 class="text-2xl font-bold text-primary-dark mb-4">Create Reminder</h3>
+      <form id="reminderForm" class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-white p-4 rounded-lg shadow">
+        <input id="reminderClient" placeholder="Client name" class="border rounded p-3" required>
+        <input id="reminderPlate" placeholder="Vehicle plate" class="border rounded p-3" required>
+        <input id="reminderDate" type="date" class="border rounded p-3" required>
+        <select id="reminderGarage" class="border rounded p-3"></select>
+        <textarea id="reminderNote" placeholder="Optional note" class="col-span-full border rounded p-3"></textarea>
+        <div class="col-span-full text-right">
+          <button type="submit" id="createReminderBtn" class="bg-accent-blue text-white px-4 py-2 rounded-full">Create Reminder</button>
+        </div>
+      </form>
+
+      <div id="reminderList" class="mt-6 space-y-4"></div>
+    </div>
+  </section>
+
+  
+
+  <!-- Quick Info Bar -->
+<!-- FOOTER -->
+<footer class="bg-primary-dark text-gray-300 pt-16 pb-10">
+  <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
+    
+    <!-- Contact Us -->
+    <div>
+      <h3 class="text-xl font-bold text-white mb-4">AutoReport</h3>
+      <p class="mb-2">Contact Us. We'd love to hear from you</p>
+      <p class="mb-1">📞 +1-(203) 975-0263</p>
+      <p class="mb-1">✉️ autoreportoffice@mail.com</p>
+      <p>📍 Kuala Lumpur, Malaysia</p>
+    </div>
+    
+    <!-- Other Pages -->
+    <div>
+      <h3 class="text-lg font-semibold text-white mb-4">Other Pages</h3>
+      <ul class="space-y-2">
+        <li><a href="#home" class="hover:text-accent-blue">Home</a></li>
+        <li><a href="#how-it-works" class="hover:text-accent-blue">How It Works</a></li>
+        <li><a href="#features" class="hover:text-accent-blue">Features</a></li>
+        <li><a href="#garage-directory" class="hover:text-accent-blue">Garages</a></li>
+        <li><a href="#contact" class="hover:text-accent-blue">Contact</a></li>
+      </ul>
+    </div>
+    
+    <!-- Quick Links -->
+    <div>
+      <h3 class="text-lg font-semibold text-white mb-4">Quick Links</h3>
+      <ul class="space-y-2">
+        <li><a href="#" class="hover:text-accent-blue">Privacy Policy</a></li>
+        <li><a href="#" class="hover:text-accent-blue">Terms of Service</a></li>
+        <li><a href="#" class="hover:text-accent-blue">Blogs</a></li>
+        <li><a href="#" class="hover:text-accent-blue">Pricing & Packs</a></li>
+        <li><a href="#" class="hover:text-accent-blue">FAQ</a></li>
+      </ul>
+    </div>
+    
+    <!-- Work Hours -->
+    <div>
+      <h3 class="text-lg font-semibold text-white mb-4">Work Hours</h3>
+      <p class="mb-2">Mon-Fri: 09:00 - 18:00</p>
+      <p class="mb-4">We are open and ready to provide you our best services.</p>
+      <button class="bg-accent-blue px-5 py-2 rounded-full hover:bg-indigo-600">
+        Contact Us
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Bottom line -->
+  <div class="mt-12 border-t border-gray-700 pt-6 text-center text-gray-400 text-sm">
+    © 2024 AutoReport. All rights reserved.
+  </div>
+</footer>
+
+
+  <!-- MODALS -->
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal-overlay hidden fixed inset-0 z-50 flex items-center justify-center">
+    <div class="bg-white p-6 rounded-2xl shadow-lg w-full max-w-md">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-xl font-bold">Log In</h3>
+        <button id="closeLoginModal" class="text-gray-500 text-2xl">&times;</button>
+      </div>
+      <form id="loginForm">
+        <label class="block mb-2">Login as:</label>
+        <select id="userRole" class="w-full border rounded p-2 mb-3">
+          <option value="client">Client</option>
+          <option value="mechanic">Mechanic</option>
+        </select>
+        <input id="username" placeholder="Username" class="w-full border rounded p-2 mb-3" required />
+        <input id="password" type="password" placeholder="Password (demo only)" class="w-full border rounded p-2 mb-4" />
+        <button type="submit" class="w-full bg-accent-blue text-white py-2 rounded-full">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sample report modal -->
+  <div id="sampleReportModal" class="modal-overlay hidden fixed inset-0 z-50 flex items-center justify-center">
+    <div class="bg-white p-6 rounded-2xl shadow-lg w-full max-w-3xl">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-xl font-bold">Sample Maintenance Report</h3>
+        <button id="closeSampleReportModal" class="text-gray-500 text-2xl">&times;</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-gray-50 p-4 rounded-lg">
+          <p><strong>Owner:</strong> John Doe</p>
+          <p><strong>Vehicle:</strong> Toyota Camry</p>
+          <p><strong>Plate:</strong> ABC123</p>
+        </div>
+        <div class="bg-gray-50 p-4 rounded-lg">
+          <p><strong>Services:</strong></p>
+          <ul class="list-disc ml-4">
+            <li>Oil change</li>
+            <li>Brake inspection</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Garage Modal -->
+  <div id="addGarageModal" class="modal-overlay hidden fixed inset-0 z-50 flex items-center justify-center">
+    <div class="bg-white p-6 rounded-2xl shadow-lg w-full max-w-md">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-xl font-bold">Add Garage</h3>
+        <button id="closeAddGarageModal" class="text-gray-500 text-2xl">&times;</button>
+      </div>
+      <form id="addGarageForm">
+        <label class="block mb-2">Garage Name</label>
+        <input id="newGarageName" class="w-full border rounded p-2 mb-3" required>
+        <label class="block mb-2">Location</label>
+        <input id="newGarageLocation" class="w-full border rounded p-2 mb-3" required>
+        <label class="block mb-2">Phone Number</label>
+        <input id="newGaragePhone" type="text" class="w-full border rounded p-2 mb-3" required>
+
+        <label class="block mb-2">Email Address</label>
+        <input id="newGarageEmail" type="email" class="w-full border rounded p-2 mb-4" required>
+
+        <div class="text-right">
+          <button type="submit" class="bg-green-500 text-white px-4 py-2 rounded-full">Save Garage</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Garage Modal -->
+  <div id="editGarageModal" class="modal-overlay hidden fixed inset-0 z-50 flex items-center justify-center">
+    <div class="bg-white p-6 rounded-2xl shadow-lg w-full max-w-md">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-xl font-bold">Edit Garage</h3>
+        <button id="closeEditGarageModal" class="text-gray-500 text-2xl">&times;</button>
+      </div>
+      <form id="editGarageForm">
+        <label class="block mb-2">Garage Name</label>
+        <input id="editGarageName" class="w-full border rounded p-2 mb-3" required>
+        <label class="block mb-2">Location</label>
+        <input id="editGarageLocation" class="w-full border rounded p-2 mb-3" required>
+        <label class="block mb-2">Phone Number</label>
+        <input id="editGaragePhone" type="text" class="w-full border rounded p-2 mb-3" required>
+
+        <label class="block mb-2">Email Address</label>
+        <input id="editGarageEmail" type="email" class="w-full border rounded p-2 mb-4" required>
+
+        <div class="text-right">
+          <button type="submit" class="bg-accent-blue text-white px-4 py-2 rounded-full">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Client Reminder Notification Modal -->
+<div id="clientReminderModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+  <div class="bg-white rounded-lg shadow-lg max-w-lg w-full p-6">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-xl font-bold text-accent-blue">Upcoming Reminders</h2>
+      <button id="closeClientReminderModal" class="text-gray-500 hover:text-red-500">&times;</button>
+    </div>
+    <div id="clientReminderContent" class="space-y-3 text-text-dark">
+      <!-- reminders will be injected here -->
+    </div>
+  </div>
+</div>
+
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed top-6 right-6 z-50 max-w-xs"></div>
+
+  <!-- SCRIPT -->
+  <script src="script.js"></script>
+</body>
+</html>

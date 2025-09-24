@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Garage Profile — AutoReport</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Poppins', 'Inter', sans-serif;
+  }
+</style>
+
+
+</head>
+<body class="font-inter bg-gray-50">
+
+  <!-- NAVBAR (Back to Home style for subpages) -->
+<nav class="bg-gray-900 shadow-sm sticky top-0 z-50">
+  <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+    <!-- Logo -->
+    <a href="index.html" class="flex items-center gap-3">
+      <div class="bg-white rounded-full p-1 flex items-center justify-center">
+        <img src="logo.png" alt="AutoReport" class="w-10 h-10"/>
+      </div>
+      <span class="font-bold text-white text-xl">AutoReport</span>
+    </a>
+    
+    <!-- Back button -->
+    <div>
+      <a href="index.html" 
+         class="bg-blue-900 hover:bg-white hover:text-blue-900 text-white px-4 py-2 rounded-lg shadow transition border border-blue-900">
+         ⬅ Back to Home
+      </a>
+    </div>
+  </div>
+</nav>
+
+<main class="container mx-auto px-4 py-10 space-y-10">
+
+  <!-- Garage Header -->
+<section id="garage-header" class="bg-gradient-to-r from-blue-900 to-blue-600 text-white p-12 rounded-2xl shadow-xl text-center">
+  <h1 id="garageName" class="text-5xl font-extrabold mb-4 tracking-wide text-white drop-shadow-[2px_2px_6px_rgba(0,0,0,0.7)]"></h1>
+  
+  <div class="flex flex-col md:flex-row justify-center items-stretch gap-6 text-lg opacity-95">
+
+    <!-- Location Card -->
+    <div id="garageLocation" 
+         class="p-4 border border-blue-200 bg-white rounded-xl flex items-center gap-3 text-black font-medium shadow-sm">
+      📍 <span></span>
+      <div id="locationEditSlot" class="ml-3"></div>
+    </div>
+
+    
+
+    <!-- Phone + Email -->
+     <div id="garageHeaderContact" class="flex flex-col md:flex-row gap-4"></div>
+      </div>
+</section>
+
+
+
+
+  <!-- About -->
+  <section id="garage-about" class="bg-gradient-to-br from-white to-blue-50 p-10 rounded-2xl shadow-md border-l-4 border-primary-dark">
+    <div class="flex justify-between items-center mb-4">
+    <h2 class="text-2xl font-bold text-primary-dark">About Us</h2>
+    <div id="aboutEditSlot"></div> <!-- JS will insert button here -->
+  </div>
+
+    <p id="garageDescription" class="text-gray-700 leading-relaxed"></p>
+  </section>
+
+  <!-- Services -->
+  <section id="garage-services" class="bg-gradient-to-br from-white to-blue-50 p-10 rounded-2xl shadow-md border-l-4 border-primary-dark">
+    <div class="flex justify-between items-center mb-4">
+  <h2 class="text-2xl font-bold text-primary-dark">Services Offered</h2>
+  <div id="servicesEditSlot"></div> <!-- JS will insert button here -->
+</div>
+
+    <ul id="garageServices" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-gray-700">
+      <!-- JS will inject li -->
+    </ul>
+  </section>
+
+  <!-- Gallery -->
+  <section id="garage-gallery" class="bg-gradient-to-br from-white to-blue-50 p-10 rounded-2xl shadow-md border-l-4 border-primary-dark">
+    <div class="flex justify-between items-center mb-4">
+  <h2 class="text-2xl font-bold text-primary-dark">Gallery</h2>
+  <div id="galleryEditSlot"></div> <!-- JS will insert button here -->
+</div>
+
+    <div id="galleryImages" class="grid grid-cols-2 md:grid-cols-3 gap-4">
+      <!-- JS will inject images -->
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="garage-contact" class="bg-gradient-to-br from-white to-blue-50 p-10 rounded-2xl shadow-md border-l-4 border-primary-dark">
+  <h2 class="text-2xl font-bold text-primary-dark mb-6">Contact Us</h2>
+
+  <!-- Contact Info Cards -->
+  <div id="garageContact" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8"></div>
+
+  <!-- Contact Form -->
+  <form id="garageContactForm" class="space-y-4">
+    <input id="contactName" type="text" placeholder="Your Name" class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-primary-dark">
+    <input id="contactEmail" type="email" placeholder="Your Email" class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-primary-dark">
+    <textarea id="contactMessage" placeholder="Your Message" class="w-full border rounded-lg p-3 h-32 focus:ring-2 focus:ring-primary-dark"></textarea>
+    <button type="submit" class="px-3 py-1 text-sm bg-blue-900 text-white rounded hover:bg-blue-700 shadow">
+      Send Message
+    </button>
+  </form>
+  <p id="contactSuccess" class="hidden text-green-600 mt-3">✅ Message prepared in your email app!</p>
+</section>
+
+    <!-- Edit About Modal -->
+<div id="editAboutModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+  <div class="bg-white rounded-xl p-6 w-full max-w-lg shadow-lg">
+    <h3 class="text-xl font-bold text-primary-dark mb-4">Edit About</h3>
+    <textarea id="editAboutInput" class="w-full border rounded-lg p-3 h-32 focus:ring-2 focus:ring-primary-dark"></textarea>
+    <div class="mt-4 flex justify-end gap-3">
+      <button id="cancelEditAbout" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-lg">Cancel</button>
+      <button id="saveEditAbout" class="px-4 py-2 bg-blue-900 hover:bg-blue-700 text-white rounded-lg shadow">Save</button>
+    </div>
+  </div>
+</div>
+
+    
+
+  <!-- Edit Services Modal -->
+<div id="editServicesModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+  <div class="bg-white rounded-xl p-6 w-full max-w-lg shadow-lg">
+    <h3 class="text-xl font-bold text-primary-dark mb-4">Edit Services (comma separated)</h3>
+    <textarea id="editServicesInput" class="w-full border rounded-lg p-3 h-32 focus:ring-2 focus:ring-primary-dark"></textarea>
+    <div class="mt-4 flex justify-end gap-3">
+      <button id="cancelEditServices" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-lg">Cancel</button>
+      <button id="saveEditServices" class="px-4 py-2 bg-blue-900 hover:bg-blue-700 text-white rounded-lg shadow">Save</button>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Edit Gallery Modal -->
+<div id="editGalleryModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+  <div class="bg-white rounded-xl p-6 w-full max-w-lg shadow-lg">
+    <h3 class="text-xl font-bold text-primary-dark mb-4">Edit Gallery (one image URL per line)</h3>
+    <textarea id="editGalleryInput" class="w-full border rounded-lg p-3 h-32 focus:ring-2 focus:ring-primary-dark"></textarea>
+    <div class="mt-4 flex justify-end gap-3">
+      <button id="cancelEditGallery" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-lg">Cancel</button>
+      <button id="saveEditGallery" class="px-4 py-2 bg-blue-900 hover:bg-blue-700 text-white rounded-lg shadow">Save</button>
+    </div>
+  </div>
+</div>
+
+  <!-- Edit Location Modal -->
+<div id="editLocationModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+  <div class="bg-white rounded-xl p-6 w-full max-w-lg shadow-lg">
+    <h3 class="text-xl font-bold text-primary-dark mb-4">Edit Location</h3>
+    <input id="editLocationInput" type="text" placeholder="Paste Google Maps link or address"
+           class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-primary-dark"/>
+    <div class="mt-4 flex justify-end gap-3">
+      <button id="cancelEditLocation" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-lg">Cancel</button>
+      <button id="saveEditLocation" class="px-4 py-2 bg-blue-900 hover:bg-blue-700 text-white rounded-lg shadow">Save</button>
+    </div>
+  </div>
+</div>
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-gray-300 pt-10 pb-6 mt-10">
+  <div class="container mx-auto px-6 text-center">
+    <p class="text-sm">&copy; 2025 AutoReport. All rights reserved.</p>
+  </div>
+</footer>
+
+  <script src="utils.js"></script>
+  <script src="garage.js"></script>
+
+</body>
+</html>
